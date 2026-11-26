@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Fila de Serviços</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Fila de Serviços, início">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-copy">
+          <strong>Fila de Serviços</strong>
+          <small>Atendimentos organizados</small>
+        </span>
+      </a>
+      <a class="button button-primary topbar-action" href="#cadastro">
+        <span class="plus" aria-hidden="true">+</span>
+        <span>Novo serviço</span>
+      </a>
+    </header>
+
+    <main id="inicio" class="page-content">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">PAINEL DE ATENDIMENTO</p>
+          <h1 id="page-title">Visão geral</h1>
+          <p class="page-description">Acompanhe os serviços da chegada até a entrega.</p>
+        </div>
+        <span class="demo-label"><span class="demo-dot"></span> Demonstração com dados fictícios</span>
+      </section>
+
+      <p class="connection-banner" id="connection-banner" role="status" aria-live="polite" hidden></p>
+
+      <section class="summary-panel" aria-labelledby="summary-title">
+        <div class="section-heading summary-heading">
+          <div>
+            <h2 id="summary-title">Resumo da fila</h2>
+            <p>Veja rapidamente em que etapa estão os atendimentos.</p>
+          </div>
+          <span class="total-count"><strong id="total-count">00</strong> serviços cadastrados</span>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-icon icon-received" aria-hidden="true">↓</span>
+            <div><p>Recebidos</p><strong id="count-received">00</strong></div>
+            <span class="summary-caption">Aguardando início</span>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon icon-progress" aria-hidden="true">◷</span>
+            <div><p>Em andamento</p><strong id="count-progress">00</strong></div>
+            <span class="summary-caption">Em atendimento</span>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon icon-ready" aria-hidden="true">✓</span>
+            <div><p>Prontos</p><strong id="count-ready">00</strong></div>
+            <span class="summary-caption">Aguardando retirada</span>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon icon-delivered" aria-hidden="true">↗</span>
+            <div><p>Entregues</p><strong id="count-delivered">00</strong></div>
+            <span class="summary-caption">Serviço finalizado</span>
+          </article>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel service-list-panel" aria-labelledby="list-title">
+          <div class="section-heading list-heading">
+            <div>
+              <p class="eyebrow">ACOMPANHAMENTO</p>
+              <h2 id="list-title">Ordens de serviço</h2>
+            </div>
+            <span class="list-count" id="list-count">0 serviços</span>
+          </div>
+
+          <div class="status-legend" aria-label="Situações disponíveis">
+            <span class="status-badge status-received"><i></i>Recebido</span>
+            <span class="status-badge status-progress"><i></i>Em andamento</span>
+            <span class="status-badge status-ready"><i></i>Pronto</span>
+            <span class="status-badge status-delivered"><i></i>Entregue</span>
+          </div>
+
+          <div class="service-items" id="service-list" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <span class="empty-state-icon" aria-hidden="true">＋</span>
+              <strong>Nenhum serviço cadastrado</strong>
+              <p>Preencha o formulário para adicionar o primeiro atendimento à fila.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside id="cadastro" class="panel form-panel" aria-labelledby="form-title">
+          <div class="form-heading">
+            <span class="form-heading-icon" aria-hidden="true">+</span>
+            <div>
+              <p class="eyebrow">NOVO ATENDIMENTO</p>
+              <h2 id="form-title">Cadastrar serviço</h2>
+            </div>
+          </div>
+
+          <form class="service-form" id="service-form" novalidate>
+            <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+            <label class="field">
+              <span>Nome do cliente <b>*</b></span>
+              <input type="text" name="cliente" maxlength="70" placeholder="Ex.: Maria da Silva" required>
+            </label>
+
+            <label class="field">
+              <span>Telefone <small>Opcional</small></span>
+              <input type="tel" name="telefone" maxlength="24" placeholder="(00) 00000-0000" autocomplete="tel">
+            </label>
+
+            <label class="field">
+              <span>Aparelho <b>*</b></span>
+              <input type="text" name="aparelho" maxlength="70" placeholder="Ex.: Smartphone, notebook" required>
+            </label>
+
+            <label class="field">
+              <span>Problema relatado <b>*</b></span>
+              <input type="text" name="problema" maxlength="240" placeholder="Descreva o problema" required>
+            </label>
+
+            <label class="field">
+              <span>Observações <small>Opcional</small></span>
+              <textarea name="observacoes" rows="3" maxlength="240" placeholder="Detalhes adicionais sobre o serviço"></textarea>
+            </label>
+
+            <div class="required-note"><b>*</b> Campos obrigatórios</div>
+            <button class="button button-primary submit-button" id="save-service" type="submit" disabled>Salvar serviço</button>
+          </form>
+        </aside>
+      </div>
+
+      <footer class="page-footer">Fila de Serviços <span>•</span> Organização simples para cada atendimento.</footer>
+    </main>
+  </div>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
